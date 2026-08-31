@@ -79,3 +79,36 @@
 - Internet connection (for Telegram bot)
 
 ---
+## 🛡️ Security
+
+I know torrent clients are (rightly) held to a higher standard of
+trust than most software, so:
+
+- **Every build I publish is scanned on
+  [VirusTotal](https://www.virustotal.com) before release.** Latest
+  scan of the current build:
+  [VirusTotal report](https://www.virustotal.com/gui/file/86d5677238435b4575edd7a51850d49c0683b3fc4f443f3fb6b47003412da8fd/detection)
+  <!-- Update this link with every new release — VirusTotal reports
+  are tied to the exact file hash, so an old link points to an old
+  build, not the current one. -->
+
+- **About the `Trojan:Win32/Wacatac.B!ml` / generic `Malware.*`
+  flags some antiviruses show:** these are heuristic/ML detections
+  triggered by *how PyInstaller packages and self-extracts* a Python
+  app at runtime, not by any actual malicious behavior — this is a
+  [well-documented false-positive pattern](https://www.microsoft.com/en-us/wdsi/threats)
+  affecting a huge share of small, unsigned PyInstaller-built tools.
+  Any flagged build has been submitted to Microsoft for review at
+  <https://www.microsoft.com/en-us/wdsi/filesubmission>.
+
+- **No telemetry, no data collection.** The app doesn't phone home.
+  The only external network calls it makes are: BitTorrent
+  peer/tracker/DHT traffic (needed to download your torrents) and, if
+  you enable it, the Telegram Bot API (needed for the bot to work).
+  Your Telegram bot token and download folder are stored locally only
+  (Windows Registry, via `QSettings`) and never leave your machine.
+
+- Source code review, issue reports, and independent verification are
+  welcome — see [Contributing](#contributing) below.
+
+---
