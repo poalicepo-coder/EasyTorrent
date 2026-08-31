@@ -35,7 +35,7 @@
 ## 🚀 Quick Start
 
 ### Download
-1. Go to [Releases](https://github.com/yourusername/EasyTorrent/releases)
+1. Go to [Releases](https://github.com/poalicepo-coder/EasyTorrent/releases)
 2. Download the latest `EasyTorrent_v1.0.zip`
 3. Extract the archive
 4. Run `EasyTorrent.exe`
